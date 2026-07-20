@@ -37,15 +37,20 @@ return {
     },
 
     {
-        "norcalli/nvim-colorizer.lua",
+        "catgoose/nvim-colorizer.lua",
         version = "*",
         lazy = false,
         dependencies = {},
         config = function()
-            require('colorizer').setup({ '*' }, {
-                -- mode = 'foreground',
-                names = false,
-                RRGGBBAA = true,
+            require('colorizer').setup({
+                options = {
+                    parsers = {
+                        names = { enable = false }
+                    }
+                }
+                -- -- mode = 'foreground',
+                -- names = false,
+                -- RRGGBBAA = true,
             })
         end,
     },

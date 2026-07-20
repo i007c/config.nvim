@@ -27,7 +27,7 @@ local function lsp_attach(_, bufnr)
     local max_filesize = 200 * 1024 -- 200 KB
     local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(bufnr))
     if ok and stats and stats.size > max_filesize then
-        print("ignore")
+        print("LSP IGNORED, file to big")
         return
     end
 
@@ -60,6 +60,35 @@ vim.lsp.config('lua_ls', {
             },
         }
     }
+})
+
+vim.lsp.config("rust_analyzer", {
+    settings = {
+        ["rust-analyzer"] = {
+            procMacro = {
+                enable = true,
+                -- ignored = {
+                --     serde_derive = {
+                --         "Serialize",
+                --         "Deserialize",
+                --     },
+                --     utoipa_gen = {
+                --         "ToSchema",
+                --     },
+                --     ["utoipa-gen"] = {
+                --         "ToSchema",
+                --     },
+                --     ["shah-macros"] = {
+                --         "model"
+                --     }
+                -- },
+            },
+            checkOnSave = true,
+            check = {
+                command = "check"
+            }
+        },
+    },
 })
 
 vim.lsp.enable('ts_ls')

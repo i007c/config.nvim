@@ -2,3 +2,6 @@ packer_compiled.lua
 lua/.luarc.json
 lazy-lock.json
 nvim-lspconfig
+nvim-treesitter
+parser/*.so
+pp
