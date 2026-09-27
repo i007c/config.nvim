@@ -50,6 +50,9 @@ return {
 
 
         cmp.setup({
+            enabled = function()
+                return not vim.b.cmp_disabled
+            end,
             snippet = {
                 expand = function(args)
                     vim.fn['vsnip#anonymous'](args.body)

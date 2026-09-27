@@ -24,10 +24,10 @@ end
 
 
 local function lsp_attach(_, bufnr)
-    local max_filesize = 200 * 1024 -- 200 KB
-    local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(bufnr))
-    if ok and stats and stats.size > max_filesize then
-        print("LSP IGNORED, file to big")
+    -- local max_filesize = 200 * 1024 -- 200 KB
+    -- local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(bufnr))
+    if vim.b.large_file then
+        -- print("LSP IGNORED, file to big")
         return
     end
 
