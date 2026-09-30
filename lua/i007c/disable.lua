@@ -9,6 +9,8 @@ vim.api.nvim_create_autocmd("BufReadPre", {
             vim.opt_local.undolevels = -1
             vim.opt_local.swapfile = false
             vim.b.cmp_disabled = true
+        else
+            vim.cmd("syntax on")
         end
     end,
 })
