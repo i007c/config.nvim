@@ -1,6 +1,6 @@
 return {
     "hrsh7th/nvim-cmp",
-    version = "*",
+    -- version = "*",
     lazy = false,
     priority = 70,
     dependencies = {
@@ -46,7 +46,15 @@ return {
             vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(key, true, true, true), mode, true)
         end
 
-        local buffer = { name = 'buffer', keyword_length = 4, max_item_count = 10 }
+        local buffer = {
+            name = 'buffer',
+            keyword_length = 4,
+            max_item_count = 10,
+            max_indexed_line_length = 70,
+            option = {
+                max_indexed_line_length = 70,
+            },
+        }
 
 
         cmp.setup({
@@ -111,6 +119,9 @@ return {
             },
         })
 
+        cmp.setup.filetype('glsl', {
+            enabled = false
+        })
 
         cmp.setup.filetype('gitcommit', {
             sources = {
