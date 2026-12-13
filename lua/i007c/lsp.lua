@@ -93,6 +93,7 @@ vim.lsp.config("rust_analyzer", {
 
 vim.lsp.enable('ts_ls')
 vim.lsp.enable('dartls')
+vim.lsp.enable('tsc')
 vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('lemminx')
 vim.lsp.enable('jsonls')
